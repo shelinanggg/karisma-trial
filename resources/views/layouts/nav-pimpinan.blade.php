@@ -1,0 +1,25 @@
+@php
+$items = [
+    ['label' => 'Dasbor Utama',       'route' => 'pimpinan.dashboard',       'icon' => 'layout-dashboard'],
+    ['label' => 'Monitoring SKP',     'route' => 'pimpinan.monitoring-skp',  'icon' => 'bar-chart'],
+    ['label' => 'Kegiatan',           'route' => 'pimpinan.kegiatan',        'icon' => 'folder-check'],
+    ['label' => 'Early Warning',      'route' => 'pimpinan.ews',             'icon' => 'alert-triangle'],
+    ['label' => 'Dashboard Kinerja',  'route' => 'pimpinan.dashboard.kinerja','icon'=> 'trending-up'],
+    ['label' => 'Risiko SDM',         'route' => 'pimpinan.dashboard.risiko','icon' => 'shield'],
+    ['label' => 'Penugasan',          'route' => 'pimpinan.dashboard.penugasan','icon' => 'users'],
+];
+@endphp
+
+<ul class="space-y-0.5 list-none p-0 m-0">
+    @foreach($items as $item)
+        @php $active = request()->routeIs($item['route'] . '*'); @endphp
+        <li>
+            <a href="{{ route($item['route']) }}"
+               class="{{ $active ? 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-blue-600 bg-blue-50 font-medium text-sm' : 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 text-sm transition-colors' }}">
+                @include('components.icon', ['name' => $item['icon'], 'class' => 'w-4 h-4'])
+                <span class="flex-1">{{ $item['label'] }}</span>
+                @if($active)<svg class="w-3.5 h-3.5 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>@endif
+            </a>
+        </li>
+    @endforeach
+</ul>
